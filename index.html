@@ -100,15 +100,6 @@
           </svg>
         </button>
 
-        <!-- Edit Portfolio Button -->
-        <button id="open-editor-btn" type="button"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 shadow-md shadow-cyan-500/20 transition-all active:scale-95">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-          </svg>
-          <span data-i18n="editPortfolio" class="hidden sm:inline">Edit Portfolio</span>
-        </button>
-
         <!-- Mobile Menu Button -->
         <button id="mobile-menu-btn" type="button" aria-label="Menu"
           class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white/70 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200">
@@ -341,9 +332,9 @@
           <h2 data-i18n="achievementsTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Education, Certificates & Achievements</h2>
         </div>
 
-        <!-- Quick Shortcut to Add Certificate / Achievement -->
+        <!-- Quick Shortcut to Add Certificate / Achievement (Admin Only - Hidden from Visitors) -->
         <button id="quick-add-achievement-btn" type="button"
-          class="inline-flex items-center gap-2 self-start sm:self-auto px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border border-indigo-500/30 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 transition-all active:scale-95">
+          class="admin-only hidden inline-flex items-center gap-2 self-start sm:self-auto px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border border-indigo-500/30 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 transition-all active:scale-95">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
           </svg>
@@ -359,14 +350,24 @@
 
     <!-- ======================== SKILLS SECTION ======================== -->
     <section id="skills" class="space-y-8 scroll-mt-24">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div class="space-y-1.5">
           <span data-i18n="skillsEyebrow" class="font-mono text-xs font-bold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">// 03. Technical Arsenal</span>
           <h2 data-i18n="skillsTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Technical & Professional Skills</h2>
         </div>
-        <p data-i18n="skillsSubtitle" class="text-sm text-slate-600 dark:text-slate-400 max-w-md">
-          Full-stack architecture, mobile frameworks, database optimization, algorithms, and AI integration.
-        </p>
+        <div class="flex flex-col sm:items-end gap-3">
+          <p data-i18n="skillsSubtitle" class="text-sm text-slate-600 dark:text-slate-400 max-w-md sm:text-end">
+            Full-stack architecture, mobile frameworks, database optimization, algorithms, and AI integration.
+          </p>
+          <!-- Quick Shortcut to Edit Skills (Admin Only - Hidden from Visitors) -->
+          <button id="quick-add-skill-btn" type="button"
+            class="admin-only hidden inline-flex items-center gap-2 self-start sm:self-auto px-4 py-2 rounded-2xl text-xs font-bold border border-cyan-500/30 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 transition-all active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span data-i18n="addSkillQuickBtn">Add / Edit Skills</span>
+          </button>
+        </div>
       </div>
 
       <!-- Dynamic Skills Grid -->
@@ -383,9 +384,19 @@
           <h2 data-i18n="projectsTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Featured Projects</h2>
         </div>
 
-        <!-- Interactive Category Filter Pills -->
-        <div id="project-filters" class="flex flex-wrap items-center gap-2">
-          <!-- Rendered via JS -->
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Interactive Category Filter Pills -->
+          <div id="project-filters" class="flex flex-wrap items-center gap-2">
+            <!-- Rendered via JS -->
+          </div>
+          <!-- Quick Shortcut to Add Project (Admin Only - Hidden from Visitors) -->
+          <button id="quick-add-project-btn" type="button"
+            class="admin-only hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl text-xs font-bold border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 transition-all active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span data-i18n="addProjectQuickBtn">Add Project</span>
+          </button>
         </div>
       </div>
 
@@ -488,19 +499,80 @@
   <!-- ======================== FOOTER ======================== -->
   <footer class="border-t border-slate-200 dark:border-slate-800/80 py-8 mt-6">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-      <p>
+      <!-- Secret 5-tap mobile trigger for owner Admin Mode (looks like normal copyright text) -->
+      <p id="footer-copyright-trigger" class="select-none cursor-default">
         &copy; <span id="footer-year">2026</span> <span id="footer-name" class="font-semibold text-slate-700 dark:text-slate-200">Laith Esmael</span>.
         <span data-i18n="footerRights">All rights reserved.</span>
       </p>
-      <button id="footer-open-editor" type="button" class="inline-flex items-center gap-1.5 text-cyan-600 dark:text-cyan-400 hover:underline font-semibold">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1。724 0 00-2.573-1。066c-1。543。94-3。31-.826-2。37-2。37a1。724 1。724 0 00-1。065-2。57２c-１。７５６-.４２６-１。７５６-２。９２４ ０-３。３５a１。７２４ １。７２４
-
-        </svg>
-        <span data-i18n="footerEditLink">Edit Content & Deploy</span>
-      </button>
+      <div class="flex items-center gap-4">
+        <a href="#top" data-i18n="backToTop" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors font-medium">Back to top &uarr;</a>
+      </div>
     </div>
   </footer>
+
+  <!-- ======================== FLOATING ADMIN TOOLBAR (ONLY VISIBLE WHEN UNLOCKED) ======================== -->
+  <div id="admin-floating-bar" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-40 max-w-[95vw]">
+    <div class="flex items-center gap-2 sm:gap-3 px-3.5 py-2.5 rounded-2xl bg-slate-900/95 dark:bg-slate-800/95 backdrop-blur-xl border border-cyan-500/40 shadow-2xl shadow-cyan-500/20 text-white">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold whitespace-nowrap">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span data-i18n="adminModeBadge">Admin Mode</span>
+      </div>
+
+      <button id="admin-open-editor-btn" type="button"
+        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 transition-all active:scale-95 whitespace-nowrap">
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+        </svg>
+        <span data-i18n="editPortfolio">Edit Portfolio</span>
+      </button>
+
+      <button id="admin-lock-btn" type="button"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 transition-all active:scale-95 whitespace-nowrap">
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+        <span data-i18n="lockAdmin">Lock</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================== HIDDEN ADMIN PIN AUTHENTICATION MODAL ======================== -->
+  <div id="pin-modal-overlay" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div id="pin-modal-backdrop" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-sm rounded-3xl p-6 sm:p-7 bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 shadow-2xl animate-fade-in space-y-5">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <div>
+          <h3 data-i18n="pinModalTitle" class="text-base font-extrabold text-slate-900 dark:text-white">Owner Authentication</h3>
+          <p data-i18n="pinModalSubtitle" class="text-xs text-slate-500 dark:text-slate-400">Enter your secret PIN to unlock Admin Mode.</p>
+        </div>
+      </div>
+
+      <form id="pin-auth-form" class="space-y-4">
+        <div>
+          <input id="pin-input" type="password" autocomplete="off" required
+            placeholder="••••••••"
+            class="w-full px-4 py-3 rounded-2xl text-sm font-mono tracking-widest bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500" />
+          <p id="pin-error-msg" class="hidden text-xs font-semibold text-rose-500 mt-2"></p>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <button type="submit"
+            class="flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-bold text-sm transition-all active:scale-95">
+            <span data-i18n="pinUnlockBtn">Unlock</span>
+          </button>
+          <button id="pin-cancel-btn" type="button"
+            class="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-sm hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+            <span data-i18n="cancelBtn">Cancel</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- ======================== 6-TAB DYNAMIC CONTENT MANAGER DRAWER ======================== -->
   <div id="editor-overlay" class="fixed inset-0 z-50 hidden">
@@ -547,20 +619,30 @@
   <script>
     /**
      * =========================================================================
-     * 1. CENTRALIZED PORTFOLIO DATA OBJECT (PORTFOLIO_DATA)
-     * To make your edits permanent before deploying to Vercel or GitHub Pages,
-     * use the "Export / Deploy" tab -> "Copy JS Config" and replace this object.
+     * 0. SECRET ADMIN PIN CONFIGURATION
+     * Change the PIN below before uploading index.html to Netlify/GitHub.
      * =========================================================================
      */
-    const PORTFOLIO_DATA = {
+    const ADMIN_PIN = 'laith2026';
+
+    /**
+     * =========================================================================
+     * 1. CENTRALIZED PORTFOLIO DATA OBJECT (DEFAULT_PORTFOLIO_DATA)
+     * Visitors ALWAYS see this exact data in strict Read-Only mode.
+     * To publish your edits permanently on Netlify:
+     * Unlock Admin Mode -> "Export / Deploy" tab -> "Copy JS Config" and replace
+     * this DEFAULT_PORTFOLIO_DATA object in index.html, then re-upload.
+     * =========================================================================
+     */
+    const DEFAULT_PORTFOLIO_DATA = {
       profile: {
         name: {
           en: "Laith Esmael",
           ar: "ليث مروان إسماعيل"
         },
         role: {
-          en: "Full-Stack Software Engineer & Mobile Developer",
-          ar: "مهندس برمجيات ومطور تطبيقات ويب وموبايل (Full-Stack)"
+          en: "IT Developer & Full-Stack Software Engineer",
+          ar: "مهندس برمجيات ومطور Full-Stack"
         },
         tagline: {
           en: "Damascus University IT graduate architecting scalable end-to-end web platforms, Flutter mobile applications, and AI-powered systems with clean code and algorithmic rigor.",
@@ -577,12 +659,12 @@
       },
       about: {
         bio: {
-          en: "Results-driven Software Engineer & IT graduate from Damascus University with a strong foundation in end-to-end full-stack development (Laravel, React, Flutter), AI integration, database architecture, and algorithmic problem-solving. Proven ability to architect and deliver complete, scalable production systems independently—from database design and RESTful APIs to responsive web and mobile interfaces.",
-          ar: "مهندس برمجيات ومطور أنظمة متكاملة خريج كلية الهندسة المعلوماتية بجامعة دمشق، أمتلك أساساً هندسياً متيناً في التطوير الشامل (Full-Stack) باستخدام Laravel وReact وFlutter، ودمج تقنيات الذكاء الاصطناعي وتصميم قواعد البيانات وحل المشكلات الخوارزمية. أتمتع بقدرة مثبتة على تصميم وتنفيذ الأنظمة الإنتاجية القابلة للتوسع بشكل مستقل بالكامل (End-to-End)—بدءاً من هندسة قواعد البيانات وبناء واجهات RESTful APIs وصولاً إلى واجهات الويب وتطبيقات الموبايل."
+          en: "A dedicated and results-driven IT Developer and Software Engineering graduate from Damascus University, with a strong foundation in full-stack software development, mobile apps, and algorithmic problem-solving. Proven ability to design and build scalable web and mobile applications independently (End-to-End), integrate AI features, manage databases, and implement complex data structures and algorithms.",
+          ar: "مطور برمجيات ومهندس معلوماتية خريج جامعة دمشق، أمتلك أساساً هندسياً متيناً في تطوير الأنظمة المتكاملة (Full-Stack)، وتطبيقات الموبايل، وحل المشكلات الخوارزمية. لدي قدرة مثبتة على تصميم وبناء تطبيقات الويب والموبايل القابلة للتوسع بشكل مستقل بالكامل (End-to-End)، ودمج ميزات الذكاء الاصطناعي، وإدارة قواعد البيانات، وتنفيذ هياكل البيانات والخوارزميات المعقدة."
         },
         motivation: {
-          en: "Passionate about transforming complex real-world operational challenges into clean, fast, and maintainable software. Driven by continuous learning, SOLID architecture, algorithmic efficiency, and leveraging modern AI capabilities to build impactful digital products for regional and global engineering teams.",
-          ar: "شغوف بتحويل التحديات التشغيلية الواقعية المعقدة إلى برمجيات نظيفة وسريعة وقابلة للصيانة والتوسع. يدفعني التعلم المستمر، والالتزام بمبادئ SOLID والهندسة النظيفة، والكفاءة الخوارزمية، وتسخير قدرات الذكاء الاصطناعي الحديثة لبناء منتجات رقمية ذات أثر حقيقي ضمن فرق هندسية إقليمية وعالمية."
+          en: "Passionate about transforming complex real-world operational challenges into clean, fast, and maintainable software. Driven by continuous learning, SOLID architecture, algorithmic efficiency, and leveraging modern AI capabilities to contribute to a dynamic engineering team.",
+          ar: "شغوف بتحويل التحديات التشغيلية الواقعية المعقدة إلى برمجيات نظيفة وسريعة وقابلة للصيانة والتوسع. يدفعني التعلم المستمر، والالتزام بمبادئ SOLID والهندسة النظيفة، والكفاءة الخوارزمية، وتسخير قدرات الذكاء الاصطناعي الحديثة للمساهمة بفعالية ضمن فرق هندسية متطورة."
         },
         coreValues: {
           en: ["End-to-End Ownership", "SOLID & Clean Code", "Algorithmic Efficiency", "AI-Driven Innovation", "Continuous Learning"],
@@ -605,16 +687,33 @@
           type: "Education",
           period: "2021 – 2026",
           title: {
-            en: "B.Sc. in Information Technology (Software Engineering)",
-            ar: "إجازة في الهندسة المعلوماتية (هندسة البرمجيات)"
+            en: "B.Sc. in Information Technology",
+            ar: "إجازة في الهندسة المعلوماتية"
           },
           organization: {
             en: "Faculty of Information Technology — Damascus University",
             ar: "كلية الهندسة المعلوماتية — جامعة دمشق"
           },
           description: {
-            en: "Focused on Software Engineering, Information Systems, Algorithms, Data Structures, Database Systems, and Distributed Systems.",
-            ar: "تخصص في هندسة البرمجيات، نظم المعلومات، الخوارزميات وهياكل البيانات، قواعد البيانات، والأنظمة الموزعة."
+            en: "Strong academic foundation in Software Engineering, Full-Stack Systems, Databases, Algorithms, Data Structures, and AI Integration.",
+            ar: "أساس أكاديمي متين في هندسة البرمجيات، الأنظمة المتكاملة، قواعد البيانات، الخوارزميات وهياكل البيانات، ودمج الذكاء الاصطناعي."
+          }
+        },
+        {
+          id: "ach-robotic",
+          type: "Achievement",
+          period: "Finalist",
+          title: {
+            en: "Robotic Logo Competition",
+            ar: "مسابقة Robotic Logo البرمجية"
+          },
+          organization: {
+            en: "University-Level Competition — Advanced Final Rounds",
+            ar: "مسابقة على مستوى الجامعة — التأهل للأدوار النهائية المتقدمة"
+          },
+          description: {
+            en: "Competed at the university level and successfully qualified for the advanced final rounds through strong logical design and algorithmic execution.",
+            ar: "شاركت على مستوى الجامعة وتأهلت بنجاح إلى الأدوار النهائية المتقدمة بفضل البناء المنطقي المتين والتنفيذ الخوارزمي الدقيق."
           }
         },
         {
@@ -630,25 +729,8 @@
             ar: "مشارك في البرمجة التنافسية"
           },
           description: {
-            en: "Demonstrated strong algorithmic thinking, optimization, and analytical problem-solving under high-pressure competitive conditions.",
-            ar: "أظهرت مهارات قوية في التفكير الخوارزمي وتحسين الأداء وحل المشكلات البرمجية المعقدة تحت ضغط الوقت والمنافسة."
-          }
-        },
-        {
-          id: "ach-robotic",
-          type: "Achievement",
-          period: "Finalist",
-          title: {
-            en: "Robotic Logo Competition",
-            ar: "مسابقة Robotic Logo البرمجية"
-          },
-          organization: {
-            en: "University-Level Finalist",
-            ar: "متأهل للأدوار النهائية المتقدمة على مستوى الجامعة"
-          },
-          description: {
-            en: "Competed at the university level and qualified for the advanced final rounds through strong logical design and algorithmic execution.",
-            ar: "شاركت على مستوى الجامعة وتأهلت بنجاح إلى الأدوار النهائية المتقدمة بفضل البناء المنطقي المتين والتنفيذ الخوارزمي الدقيق."
+            en: "Participated and demonstrated strong algorithmic thinking and analytical problem-solving skills under competitive pressure.",
+            ar: "شاركت وأظهرت مهارات قوية في التفكير الخوارزمي وحل المشكلات البرمجية المعقدة تحت ضغط الوقت والمنافسة."
           }
         }
       ],
@@ -658,42 +740,35 @@
           categoryEn: "Programming Languages",
           categoryAr: "لغات البرمجة",
           accent: "cyan",
-          items: ["Python", "Java", "Dart", "JavaScript", "PHP", "HTML", "CSS"]
+          items: ["Python", "Java", "Dart", "JavaScript", "PHP", "HTML", "CSS", "SQL"]
         },
         {
           id: "frameworks",
-          categoryEn: "Frameworks & Mobile/Web",
+          categoryEn: "Frameworks & Web/Mobile",
           categoryAr: "أطر العمل والويب والموبايل",
           accent: "emerald",
-          items: ["Laravel (Blade, Filament)", "Flutter", "GetX", "Provider", "BLoC", "React"]
+          items: ["Laravel", "Flutter", "GetX", "Provider", "BLoC", "React"]
         },
         {
           id: "databases",
-          categoryEn: "Databases & Architecture",
-          categoryAr: "قواعد البيانات والهندسة",
+          categoryEn: "Databases & Core",
+          categoryAr: "قواعد البيانات والأساسيات",
           accent: "indigo",
-          items: ["SQL", "Database Design & Query Optimization", "RESTful APIs", "Clean Architecture"]
+          items: ["SQL", "Database Design & Query Optimization", "RESTful APIs", "AI Integration"]
         },
         {
           id: "algorithms",
           categoryEn: "Algorithms & Data Structures",
           categoryAr: "الخوارزميات وهياكل البيانات",
           accent: "sky",
-          items: ["Sorting & Searching", "Graph Algorithms", "Dynamic Programming", "Trees & Heaps (Java/Python)"]
-        },
-        {
-          id: "competencies",
-          categoryEn: "Core Competencies & AI",
-          categoryAr: "الكفاءات الأساسية والذكاء الاصطناعي",
-          accent: "amber",
-          items: ["End-to-End Full-Stack Development", "AI Integration", "Problem-Solving"]
+          items: ["Sorting", "Searching", "Graph Algorithms", "Dynamic Programming", "Trees & Heaps"]
         },
         {
           id: "productivity",
           categoryEn: "Productivity & Tools",
           categoryAr: "أدوات الإنتاجية والعمل",
-          accent: "rose",
-          items: ["Git & GitHub", "Microsoft Office Suite (Word, Excel, PowerPoint, Outlook)", "Google Sheets & Workspace"]
+          accent: "amber",
+          items: ["Microsoft Office Suite (Word, Excel, PowerPoint, Outlook)", "Google Sheets & Workspace", "Git & GitHub"]
         }
       ],
       projects: [
@@ -703,12 +778,12 @@
             en: '"Khaddemni" Local Services Platform',
             ar: 'منصة "خدمني" للخدمات المحلية'
           },
-          category: "Full-Stack",
+          category: "Mobile & Multi-Platform",
           summary: {
-            en: "Multi-platform marketplace built end-to-end with Flutter (mobile), React (web), and Laravel (backend). Features service booking, payment processing, real-time service tracking, and an AI-powered recommendation engine & chatbot.",
-            ar: "منصة خدمات محلية متعددة الأنظمة مطورة بالكامل (End-to-End) باستخدام Flutter للموبايل وReact للويب وLaravel للخلفية. تتضمن حجز الخدمات، معالجة الدفع، تتبع الطلبات الفوري، ومحرك توصيات ودردشة ذكية بالذكاء الاصطناعي."
+            en: "Engineered an independent multi-platform marketplace comprising a mobile app (Flutter) and a web app (React), backed by Laravel. Integrated booking, payment processing, real-time service tracking, and an AI-powered recommendation system & chatbot.",
+            ar: "منصة خدمات محلية متعددة الأنظمة مطورة بالكامل (End-to-End) تضم تطبيق موبايل (Flutter) وتطبيق ويب (React) مع خلفية Laravel. تتضمن الحجز، ومعالجة الدفع، وتتبع الخدمات، ونظام توصيات ودردشة ذكية بالذكاء الاصطناعي."
           },
-          techStack: ["Flutter", "React", "Laravel", "AI Chatbot", "REST API", "SQL"],
+          techStack: ["Flutter", "React", "Laravel", "AI Recommendations", "Chatbot", "Booking & Payments"],
           githubUrl: "https://github.com/Laith6Esmaeel",
           liveUrl: "",
           featured: true
@@ -719,12 +794,12 @@
             en: "Pharmacy & Drug Store Management System",
             ar: "نظام إدارة الصيدليات ومستودعات الأدوية"
           },
-          category: "Full-Stack",
+          category: "Full-Stack Web",
           summary: {
-            en: "Full-stack web platform enabling pharmacists to browse departmental drug inventories, run fast searches, and manage medication orders. Built with Laravel, Laravel Blade (HTML, CSS, JS), and optimized SQL.",
-            ar: "منصة ويب متكاملة تتيح للصيادلة استعراض مخزون الأدوية حسب الأقسام، والبحث السريع، وإدارة طلبات الأدوية بكفاءة. مبنية باستخدام Laravel وLaravel Blade وقواعد بيانات SQL محسّنة."
+            en: "Developed a full-stack web platform allowing pharmacists to browse departmental drug inventories, run fast searches, and manage medication requests. Built with Laravel Blade (HTML, CSS, JS), Laravel backend, and SQL.",
+            ar: "منصة ويب متكاملة تتيح للصيادلة استعراض مخزون الأدوية حسب الأقسام، والبحث السريع، وإدارة طلبات الأدوية. مبنية باستخدام Laravel Blade (HTML, CSS, JS) وخلفية Laravel وقواعد بيانات SQL."
           },
-          techStack: ["Laravel", "Laravel Blade", "JavaScript", "HTML/CSS", "SQL"],
+          techStack: ["Laravel Blade", "HTML", "CSS", "JavaScript", "Laravel", "SQL"],
           githubUrl: "https://github.com/Laith6Esmaeel",
           liveUrl: "",
           featured: true
@@ -735,44 +810,28 @@
             en: "Damascus International Fair Simulator",
             ar: "محاكي معرض دمشق الدولي"
           },
-          category: "Web & Algorithms",
+          category: "Full-Stack Web",
           summary: {
-            en: "Interactive virtual simulator and management web platform for exhibition organizers, supporting visitor engagement activities and event administration via Laravel and Laravel Blade.",
-            ar: "محاكي افتراضي ومنصة إدارة ويب تفاعلية لمنظمي المعارض، تتيح إدارة الفعاليات وأنشطة الزوار التفاعلية بسلاسة عبر Laravel وLaravel Blade."
+            en: "Built a virtual simulator and interactive event management web platform for exhibition owners, enabling engaging visitor activities and administration via Laravel Blade and Laravel backend.",
+            ar: "محاكي افتراضي ومنصة ويب تفاعلية لإدارة الفعاليات لمنظمي المعارض، تتيح أنشطة تفاعلية للزوار وإدارة متكاملة عبر Laravel Blade وخلفية Laravel."
           },
-          techStack: ["Laravel", "Laravel Blade", "JavaScript", "SQL", "Event Management"],
+          techStack: ["Laravel Blade", "Laravel", "Interactive Event Management", "SQL"],
           githubUrl: "https://github.com/Laith6Esmaeel",
           liveUrl: "",
           featured: false
         },
         {
-          id: "proj-visitor-system",
-          title: {
-            en: "Visitor & Transaction Management System",
-            ar: "نظام إدارة الزوار والمعاملات المؤسسي"
-          },
-          category: "Full-Stack",
-          summary: {
-            en: "Enterprise Laravel & Filament system with role-based permissions, dynamic QR badge generation, thermal label printing, and barcode checkout workflows.",
-            ar: "نظام مؤسسي متكامل بـ Laravel وFilament يدعم الصلاحيات حسب الدور (RBAC)، وتوليد بطاقات QR ديناميكية، والطباعة الحرارية، ومسح الباركود عند المغادرة."
-          },
-          techStack: ["Laravel", "Filament", "RBAC", "QR/Barcode", "SQL"],
-          githubUrl: "https://github.com/Laith6Esmaeel",
-          liveUrl: "",
-          featured: true
-        },
-        {
           id: "proj-algorithms",
           title: {
-            en: "Algorithmic & Data Structures Solutions",
-            ar: "مشاريع الخوارزميات وهياكل البيانات"
+            en: "Algorithmic & Programming Projects",
+            ar: "مشاريع الخوارزميات والبرمجة المتقدمة"
           },
-          category: "Web & Algorithms",
+          category: "Algorithms",
           summary: {
-            en: "Collection of optimized solutions in Java and Python covering graph traversals, dynamic programming, trees, heaps, and complex competitive-style problem solving.",
-            ar: "مجموعة من الحلول الخوارزمية المحسّنة بلغات Java وPython تشمل خوارزميات الرسوم البيانية (Graphs)، البرمجة الديناميكية، الأشجار، والأكوام (Heaps) وحل المسائل التنافسية."
+            en: "Developed and optimized core algorithmic solutions using Java and Python, focusing on efficient data structures, graph traversals, dynamic programming, and complex problem-solving scenarios.",
+            ar: "تطوير وتحسين حلول خوارزمية متقدمة باستخدام Java وPython مع التركيز على هياكل البيانات الفعالة، وخوارزميات الرسوم البيانية (Graphs)، والبرمجة الديناميكية، وحل المسائل المعقدة."
           },
-          techStack: ["Java", "Python", "Graph Algorithms", "Dynamic Programming", "Trees & Heaps"],
+          techStack: ["Java", "Python", "Graph Algorithms", "Dynamic Programming", "Data Structures"],
           githubUrl: "https://github.com/Laith6Esmaeel",
           liveUrl: "",
           featured: false
@@ -793,13 +852,19 @@
         navProjects: "Projects",
         navContact: "Contact",
         editPortfolio: "Edit Portfolio",
+        adminModeBadge: "Admin Mode",
+        lockAdmin: "Lock",
+        pinModalTitle: "Owner Authentication",
+        pinModalSubtitle: "Enter your secret PIN to unlock Admin Mode.",
+        pinUnlockBtn: "Unlock",
+        pinWrongError: "Incorrect PIN. Access denied.",
         availabilityBadge: "Open to Software Engineering & Remote Roles",
         viewProjects: "Explore Projects",
         copyEmail: "Copy Email",
         bentoStat1Title: "End-to-End Delivery",
         bentoStat1Desc: "Backend APIs + React Web + Flutter Mobile",
         bentoStat2Title: "B.Sc. in IT (2021–2026)",
-        bentoStat2Desc: "Damascus University — Software Engineering",
+        bentoStat2Desc: "Damascus University — Information Technology",
         bentoStat3Title: "ACM & Robotic Logo",
         bentoStat3Desc: "Competitive Programming & University Finalist",
         bentoStat4Title: "Bilingual Fluency",
@@ -813,6 +878,8 @@
         achievementsEyebrow: "// 02. Academic & Honors",
         achievementsTitle: "Education, Certificates & Achievements",
         addCertificateBtn: "Add Certificate / Experience",
+        addSkillQuickBtn: "Add / Edit Skills",
+        addProjectQuickBtn: "Add Project",
         typeEducation: "Education",
         typeCertificate: "Certificate",
         typeCompetition: "Competition",
@@ -824,9 +891,9 @@
         projectsEyebrow: "// 04. Selected Work",
         projectsTitle: "Featured Projects",
         filterAll: "All",
-        filterFullStack: "Full-Stack",
-        filterMobile: "Mobile",
-        filterWebAlgo: "Web & Algorithms",
+        filterFullStackWeb: "Full-Stack Web",
+        filterMobileMulti: "Mobile & Multi-Platform",
+        filterAlgorithms: "Algorithms",
         featuredBadge: "Featured",
         codeLink: "Source Code",
         liveLink: "Live Demo",
@@ -840,47 +907,47 @@
         contactLinkedinCta: "Connect on LinkedIn →",
         contactGithubCta: "@Laith6Esmaeel →",
         footerRights: "All rights reserved.",
-        footerEditLink: "Edit Content & Deploy",
+        backToTop: "Back to top ↑",
         editorTitle: "Portfolio Content Manager",
-        editorSubtitle: "All edits update live and save automatically in localStorage.",
+        editorSubtitle: "Draft changes preview live for you. Export & paste into index.html to publish on Netlify.",
         tabProfile: "Profile",
         tabAbout: "About & Drive",
         tabAchievements: "Education & Certs",
         tabProjects: "Projects",
         tabSkills: "Skills",
-        tabDeploy: "Export / Deploy",
+        tabDeploy: "Export & Publish",
         saveBtn: "Save Changes",
         addAchievementBtn: "+ Add Certificate, Degree or Achievement",
         addProjectBtn: "+ Add New Project",
-        addCategoryBtn: "+ Add Skill Category",
         editBtn: "Edit",
         deleteBtn: "Delete",
         confirmDeleteBtn: "Confirm?",
         cancelBtn: "Cancel",
         addSkillPlaceholder: "Add skill (e.g. Docker)...",
         addBtn: "Add",
-        deployTitle: "Deploy to Vercel / GitHub Pages",
-        deployDesc: "Copy your updated PORTFOLIO_DATA object and replace it inside index.html before pushing to GitHub or Vercel so all visitors see your latest updates permanently.",
+        deployTitle: "Publish Permanently to Netlify / GitHub",
+        deployDesc: "Copy your updated DEFAULT_PORTFOLIO_DATA object and replace it inside index.html before re-uploading to Netlify so all visitors see your updates in Read-Only mode.",
         copyJsBtn: "Copy JS Config",
         exportJsonBtn: "Export JSON",
         importJsonTitle: "Import Portfolio JSON",
         importJsonDesc: "Upload a previously exported portfolio-data.json file to restore or sync your content.",
         importJsonBtn: "Choose JSON File",
         resetTitle: "Reset to Default CV Data",
-        resetDesc: "Restore all original CV details, skills, achievements, and projects.",
+        resetDesc: "Discard local admin drafts and restore the original published data.",
         resetBtn: "Reset Default",
         confirmResetBtn: "Click Again to Confirm Reset",
         toastEmailCopied: "Email copied to clipboard!",
-        toastSaved: "Changes saved successfully!",
-        toastDeleted: "Item deleted.",
+        toastAdminUnlocked: "Admin Mode unlocked!",
+        toastAdminLocked: "Admin Mode locked — Visitor Read-Only view active.",
+        toastSaved: "Draft saved! Remember to Export & Publish for visitors.",
+        toastDeleted: "Item deleted from draft.",
         toastSkillAdded: "Skill added!",
         toastSkillRemoved: "Skill removed.",
-        toastCategoryAdded: "Skill category added!",
         toastExported: "Exported portfolio-data.json!",
-        toastJsCopied: "Copied PORTFOLIO_DATA JS config! Paste it into index.html before deploying.",
+        toastJsCopied: "Copied DEFAULT_PORTFOLIO_DATA! Paste into index.html & re-upload to Netlify.",
         toastImported: "Portfolio data imported successfully!",
         toastImportError: "Invalid JSON file format.",
-        toastReset: "Portfolio reset to default CV data."
+        toastReset: "Draft reset to published default data."
       },
       ar: {
         navAbout: "نبذة عني",
@@ -889,13 +956,19 @@
         navProjects: "المشاريع",
         navContact: "تواصل معي",
         editPortfolio: "إدارة المحتوى",
+        adminModeBadge: "وضع الأدمن",
+        lockAdmin: "قفل",
+        pinModalTitle: "تسجيل دخول المالك",
+        pinModalSubtitle: "أدخل الرمز السري لتفعيل وضع الأدمن والتعديل.",
+        pinUnlockBtn: "فتح الإدارة",
+        pinWrongError: "الرمز السري غير صحيح.",
         availabilityBadge: "متاح لفرص هندسة البرمجيات والعمل عن بُعد",
         viewProjects: "استعرض المشاريع",
         copyEmail: "نسخ البريد",
         bentoStat1Title: "تسليم شامل (End-to-End)",
         bentoStat1Desc: "خلفية APIs + ويب React + موبايل Flutter",
         bentoStat2Title: "إجازة في المعلوماتية (2021–2026)",
-        bentoStat2Desc: "جامعة دمشق — هندسة البرمجيات",
+        bentoStat2Desc: "جامعة دمشق — كلية الهندسة المعلوماتية",
         bentoStat3Title: "مسابقة ACM وRobotic Logo",
         bentoStat3Desc: "برمجة تنافسية وتأهل للنهائيات الجامعية",
         bentoStat4Title: "ثنائي اللغة بطلاقة",
@@ -909,6 +982,8 @@
         achievementsEyebrow: "// 02. المسار الأكاديمي والإنجازات",
         achievementsTitle: "الشهادات والخبرات العلمية والإنجازات",
         addCertificateBtn: "إضافة شهادة أو خبرة",
+        addSkillQuickBtn: "إضافة / تعديل مهارات",
+        addProjectQuickBtn: "إضافة مشروع",
         typeEducation: "تعليم أكاديمي",
         typeCertificate: "شهادة",
         typeCompetition: "مسابقة",
@@ -920,9 +995,9 @@
         projectsEyebrow: "// 04. أبرز الأعمال",
         projectsTitle: "المشاريع المختارة",
         filterAll: "الكل",
-        filterFullStack: "Full-Stack",
-        filterMobile: "تطبيقات الموبايل",
-        filterWebAlgo: "ويب وخوارزميات",
+        filterFullStackWeb: "ويب Full-Stack",
+        filterMobileMulti: "موبايل ومتعدد المنصات",
+        filterAlgorithms: "خوارزميات",
         featuredBadge: "مميز",
         codeLink: "الكود المصدري",
         liveLink: "معاينة حية",
@@ -935,10 +1010,10 @@
         contactPhoneLabel: "الهاتف / واتساب",
         contactLinkedinCta: "تواصل عبر LinkedIn ←",
         contactGithubCta: "@Laith6Esmaeel ←",
-        footerRights: ".جميع الحقوق محفوظة",
-        footerEditLink: "إدارة المحتوى والنشر",
+        footerRights: "جميع الحقوق محفوظة.",
+        backToTop: "العودة للأعلى ↑",
         editorTitle: "إدارة محتوى البورتفوليو",
-        editorSubtitle: "جميع التعديلات تظهر مباشرة وتُحفظ تلقائياً في المتصفح.",
+        editorSubtitle: "تظهر التعديلات لك مباشرة كمسودة. انسخ الكود من تبويب (تصدير ونشر) لتثبيتها على Netlify.",
         tabProfile: "الملف والروابط",
         tabAbout: "نبذة والدوافع",
         tabAchievements: "الشهادات والخبرات",
@@ -948,46 +1023,48 @@
         saveBtn: "حفظ التعديلات",
         addAchievementBtn: "+ إضافة شهادة أو خبرة أو إنجاز",
         addProjectBtn: "+ إضافة مشروع جديد",
-        addCategoryBtn: "+ إضافة تصنيف مهارات",
         editBtn: "تعديل",
         deleteBtn: "حذف",
         confirmDeleteBtn: "تأكيد؟",
         cancelBtn: "إلغاء",
         addSkillPlaceholder: "أضف مهارة (مثل Docker)...",
         addBtn: "إضافة",
-        deployTitle: "النشر على Vercel أو GitHub Pages",
-        deployDesc: "انسخ كود PORTFOLIO_DATA المحدّث واستبدله داخل ملف index.html قبل رفعه على Vercel لتثبيت تعديلاتك بشكل دائم لجميع الزوار.",
+        deployTitle: "النشر الدائم على Netlify أو GitHub",
+        deployDesc: "انسخ كود DEFAULT_PORTFOLIO_DATA المحدّث واستبدله داخل ملف index.html ثم أعد رفعه على Netlify ليراه جميع الزوار بوضع المشاهدة فقط.",
         copyJsBtn: "نسخ كود التحديث للنشر",
         exportJsonBtn: "تصدير JSON",
         importJsonTitle: "استيراد ملف JSON",
         importJsonDesc: "ارفع ملف portfolio-data.json محفوظ مسبقاً لاستعادة بياناتك أو مزامنتها.",
         importJsonBtn: "اختيار ملف JSON",
-        resetTitle: "استعادة بيانات الـ CV الافتراضية",
-        resetDesc: "إعادة تعيين كافة الأقسام والمشاريع والمهارات إلى النسخة الأصلية.",
+        resetTitle: "استعادة البيانات المنشورة الافتراضية",
+        resetDesc: "إلغاء المسودة المحلية والعودة للبيانات الأصلية الموجودة في الملف.",
         resetBtn: "استعادة الافتراضي",
         confirmResetBtn: "اضغط مرة أخرى لتأكيد الاستعادة",
         toastEmailCopied: "تم نسخ البريد الإلكتروني بنجاح!",
-        toastSaved: "تم حفظ التعديلات بنجاح!",
-        toastDeleted: "تم حذف العنصر.",
+        toastAdminUnlocked: "تم فتح وضع الأدمن بنجاح!",
+        toastAdminLocked: "تم قفل وضع الأدمن — عاد الموقع لوضع الزوار فقط.",
+        toastSaved: "تم حفظ المسودة! لا تنسَ نسخ الكود للنشر على Netlify.",
+        toastDeleted: "تم حذف العنصر من المسودة.",
         toastSkillAdded: "تمت إضافة المهارة!",
         toastSkillRemoved: "تم حذف المهارة.",
-        toastCategoryAdded: "تمت إضافة تصنيف المهارات!",
         toastExported: "تم تنزيل ملف portfolio-data.json!",
-        toastJsCopied: "تم نسخ كود التحديث للنشر! الصقه في index.html قبل الرفع على Vercel.",
+        toastJsCopied: "تم نسخ كود DEFAULT_PORTFOLIO_DATA! الصقه في index.html وأعد الرفع على Netlify.",
         toastImported: "تم استيراد البيانات بنجاح!",
         toastImportError: "صيغة ملف JSON غير صالحة.",
-        toastReset: "تمت استعادة البيانات الافتراضية بنجاح."
+        toastReset: "تمت استعادة البيانات الافتراضية."
       }
     };
 
     /**
      * =========================================================================
-     * 3. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+     * 3. STATE MANAGEMENT, STRICT READ-ONLY DEFAULT & SESSION ADMIN AUTH
      * =========================================================================
      */
-    const STORAGE_KEY = "laith_esmael_portfolio_v2";
-    const PREFS_KEY = "laith_esmael_prefs_v2";
+    const STORAGE_KEY = "laith_esmael_portfolio_draft_v3";
+    const PREFS_KEY = "laith_esmael_prefs_v3";
+    const ADMIN_SESSION_KEY = "laith_esmael_admin_session_v1";
 
+    let isAdminAuthenticated = loadAdminSession();
     let portfolioData = loadData();
     let appPrefs = loadPrefs();
     let activeFilter = "All";
@@ -1001,26 +1078,39 @@
       return JSON.parse(JSON.stringify(obj));
     }
 
-    function loadData() {
+    function loadAdminSession() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (parsed && parsed.profile && parsed.about && Array.isArray(parsed.achievements) && Array.isArray(parsed.skills) && Array.isArray(parsed.projects)) {
-            return parsed;
-          }
-        }
+        return sessionStorage.getItem(ADMIN_SESSION_KEY) === "unlocked";
       } catch (err) {
-        console.warn("Could not read portfolio data from localStorage:", err);
+        return false;
       }
-      return deepClone(PORTFOLIO_DATA);
+    }
+
+    function loadData() {
+      // STRICT READ-ONLY RULE: Visitors ALWAYS see DEFAULT_PORTFOLIO_DATA cleanly.
+      // localStorage drafts are ONLY loaded when Admin Mode is authenticated.
+      if (isAdminAuthenticated) {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.profile && parsed.about && Array.isArray(parsed.achievements) && Array.isArray(parsed.skills) && Array.isArray(parsed.projects)) {
+              return parsed;
+            }
+          }
+        } catch (err) {
+          console.warn("Could not read admin draft from localStorage:", err);
+        }
+      }
+      return deepClone(DEFAULT_PORTFOLIO_DATA);
     }
 
     function saveData() {
+      if (!isAdminAuthenticated) return;
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioData));
       } catch (err) {
-        console.warn("Could not save portfolio data to localStorage:", err);
+        console.warn("Could not save admin draft to localStorage:", err);
       }
     }
 
@@ -1313,9 +1403,9 @@
     function renderProjectFilters() {
       const filters = [
         { key: "All", label: t("filterAll") },
-        { key: "Full-Stack", label: t("filterFullStack") },
-        { key: "Mobile", label: t("filterMobile") },
-        { key: "Web & Algorithms", label: t("filterWebAlgo") }
+        { key: "Full-Stack Web", label: t("filterFullStackWeb") },
+        { key: "Mobile & Multi-Platform", label: t("filterMobileMulti") },
+        { key: "Algorithms", label: t("filterAlgorithms") }
       ];
 
       const container = document.getElementById("project-filters");
@@ -1347,9 +1437,9 @@
     }
 
     function getCategoryDisplay(category) {
-      if (category === "Full-Stack") return t("filterFullStack");
-      if (category === "Mobile") return t("filterMobile");
-      if (category === "Web & Algorithms") return t("filterWebAlgo");
+      if (category === "Full-Stack Web") return t("filterFullStackWeb");
+      if (category === "Mobile & Multi-Platform") return t("filterMobileMulti");
+      if (category === "Algorithms") return t("filterAlgorithms");
       return category;
     }
 
@@ -1373,86 +1463,156 @@
         const title = proj.title[lang] || proj.title.en;
         const summary = proj.summary[lang] || proj.summary.en;
         const techPills = (proj.techStack || []).map(tech => `
-          <span class="font-mono px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300">
+          <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">
             ${escapeHtml(tech)}
           </span>
         `).join("");
 
         return `
-          <article class="group rounded-3xl p-6 bg-white/90 dark:bg-slate-900/70 backdrop-blur-md border border-slate-200/90 dark:border-slate-800/90 hover:border-cyan-500/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-5 shadow-sm hover:shadow-xl dark:hover:shadow-cyan-500/5 animate-fade-in">
+          <article class="group rounded-3xl p-6 bg-white/90 dark:bg-slate-900/70 backdrop-blur-md border border-slate-200/90 dark:border-slate-800/90 hover:border-emerald-500/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-5 shadow-sm hover:shadow-xl dark:hover:shadow-emerald-500/5">
             <div class="space-y-4">
               <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span class="px-3 py-1 rounded-xl text-[11px] font-bold bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border border-cyan-500/20">
+                <span class="px-3 py-1 rounded-xl text-[11px] font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                   ${escapeHtml(getCategoryDisplay(proj.category))}
                 </span>
                 ${proj.featured ? `
-                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
-                    <svg class="w-3 h-3 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                    ${escapeHtml(t("featuredBadge"))}
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                    <span>★</span>
+                    <span>${escapeHtml(t("featuredBadge"))}</span>
                   </span>
                 ` : ""}
               </div>
 
               <div class="space-y-2">
-                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors leading-snug">
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors leading-snug">
                   ${escapeHtml(title)}
                 </h3>
                 <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   ${escapeHtml(summary)}
                 </p>
               </div>
-            </div>
 
-            <div class="space-y-4 pt-3 border-t border-slate-100 dark:border-slate-800/80">
-              <div class="flex flex-wrap gap-1.5">
+              <div class="flex flex-wrap gap-1.5 pt-1">
                 ${techPills}
               </div>
+            </div>
 
-              <div class="flex items-center gap-4 pt-1">
-                ${proj.githubUrl ? `
-                  <a href="${escapeHtml(proj.githubUrl)}" target="_blank" rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
-                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                    <span>${escapeHtml(t("codeLink"))}</span>
-                  </a>
-                ` : ""}
-                ${proj.liveUrl ? `
-                  <a href="${escapeHtml(proj.liveUrl)}" target="_blank" rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
-                    <span>${escapeHtml(t("liveLink"))}</span>
-                  </a>
-                ` : ""}
-              </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-slate-100 dark:border-slate-800/80">
+              ${proj.githubUrl ? `
+                <a href="${escapeHtml(proj.githubUrl)}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                  </svg>
+                  <span>${escapeHtml(t("codeLink"))}</span>
+                </a>
+              ` : ""}
+
+              ${proj.liveUrl ? `
+                <a href="${escapeHtml(proj.liveUrl)}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                  <span>${escapeHtml(t("liveLink"))}</span>
+                </a>
+              ` : ""}
             </div>
           </article>
         `;
       }).join("");
     }
 
+    function updateAdminUI() {
+      const floatingBar = document.getElementById("admin-floating-bar");
+      const adminElements = document.querySelectorAll(".admin-only");
+
+      if (isAdminAuthenticated) {
+        floatingBar.classList.remove("hidden");
+        adminElements.forEach(el => el.classList.remove("hidden"));
+      } else {
+        floatingBar.classList.add("hidden");
+        adminElements.forEach(el => el.classList.add("hidden"));
+      }
+    }
+
     function renderAll() {
       applyTheme();
       applyLanguage();
+      updateAdminUI();
       renderProfileAndContact();
       renderAboutSection();
       renderAchievements();
       renderSkills();
       renderProjectFilters();
       renderProjects();
-      if (!document.getElementById("editor-overlay").classList.contains("hidden")) {
+      if (isAdminAuthenticated && !document.getElementById("editor-overlay").classList.contains("hidden")) {
         renderEditorContent();
       }
     }
 
     /**
      * =========================================================================
-     * 6. 6-TAB CONTENT MANAGER DRAWER
+     * 6. HIDDEN ADMIN AUTHENTICATION & 6-TAB CONTENT MANAGER DRAWER
      * =========================================================================
      */
     const INPUT_CLS = "w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500";
     const LABEL_CLS = "block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5";
 
+    function openPinModal() {
+      if (isAdminAuthenticated) {
+        openEditor("profile");
+        return;
+      }
+      const overlay = document.getElementById("pin-modal-overlay");
+      const input = document.getElementById("pin-input");
+      const errorMsg = document.getElementById("pin-error-msg");
+      errorMsg.classList.add("hidden");
+      errorMsg.textContent = "";
+      input.value = "";
+      overlay.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closePinModal() {
+      document.getElementById("pin-modal-overlay").classList.add("hidden");
+      if (document.getElementById("editor-overlay").classList.contains("hidden")) {
+        document.body.classList.remove("overflow-hidden");
+      }
+    }
+
+    function unlockAdminMode() {
+      isAdminAuthenticated = true;
+      try {
+        sessionStorage.setItem(ADMIN_SESSION_KEY, "unlocked");
+      } catch (err) {
+        console.warn("sessionStorage unavailable:", err);
+      }
+      portfolioData = loadData();
+      closePinModal();
+      renderAll();
+      showToast(t("toastAdminUnlocked"));
+    }
+
+    function lockAdminMode() {
+      isAdminAuthenticated = false;
+      try {
+        sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      } catch (err) {
+        console.warn("sessionStorage unavailable:", err);
+      }
+      closeEditor();
+      portfolioData = deepClone(DEFAULT_PORTFOLIO_DATA);
+      renderAll();
+      showToast(t("toastAdminLocked"));
+    }
+
     function openEditor(tab = "profile") {
+      if (!isAdminAuthenticated) {
+        openPinModal();
+        return;
+      }
       activeEditorTab = tab;
       editingProjectId = null;
       editingAchievementId = null;
@@ -1816,7 +1976,7 @@
 
       if (editingProjectId !== null) {
         const existing = editingProjectId === "new"
-          ? { id: "", title: { en: "", ar: "" }, category: "Full-Stack", summary: { en: "", ar: "" }, techStack: [], githubUrl: portfolioData.profile.github, liveUrl: "", featured: false }
+          ? { id: "", title: { en: "", ar: "" }, category: "Full-Stack Web", summary: { en: "", ar: "" }, techStack: [], githubUrl: portfolioData.profile.github, liveUrl: "", featured: false }
           : portfolioData.projects.find(p => p.id === editingProjectId);
 
         container.innerHTML = `
@@ -1836,9 +1996,9 @@
               <div>
                 <label class="${LABEL_CLS}">Category</label>
                 <select name="category" class="${INPUT_CLS}">
-                  <option value="Full-Stack" ${existing.category === "Full-Stack" ? "selected" : ""}>Full-Stack</option>
-                  <option value="Mobile" ${existing.category === "Mobile" ? "selected" : ""}>Mobile</option>
-                  <option value="Web & Algorithms" ${existing.category === "Web & Algorithms" ? "selected" : ""}>Web & Algorithms</option>
+                  <option value="Full-Stack Web" ${existing.category === "Full-Stack Web" ? "selected" : ""}>Full-Stack Web</option>
+                  <option value="Mobile & Multi-Platform" ${existing.category === "Mobile & Multi-Platform" ? "selected" : ""}>Mobile & Multi-Platform</option>
+                  <option value="Algorithms" ${existing.category === "Algorithms" ? "selected" : ""}>Algorithms</option>
                 </select>
               </div>
               <div class="pt-5">
@@ -2087,7 +2247,7 @@
       `;
 
       document.getElementById("btn-copy-js").addEventListener("click", () => {
-        const jsSnippet = `const PORTFOLIO_DATA = ${JSON.stringify(portfolioData, null, 2)};`;
+        const jsSnippet = `const DEFAULT_PORTFOLIO_DATA = ${JSON.stringify(portfolioData, null, 2)};`;
         copyToClipboard(jsSnippet, "toastJsCopied");
       });
 
@@ -2131,9 +2291,11 @@
 
       document.getElementById("btn-reset-default").addEventListener("click", () => {
         if (pendingResetConfirm) {
-          portfolioData = deepClone(PORTFOLIO_DATA);
+          portfolioData = deepClone(DEFAULT_PORTFOLIO_DATA);
           pendingResetConfirm = false;
-          saveData();
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch (err) {}
           renderAll();
           showToast(t("toastReset"));
         } else {
@@ -2145,7 +2307,7 @@
 
     /**
      * =========================================================================
-     * 7. EVENT LISTENERS & INITIALIZATION
+     * 7. EVENT LISTENERS, SECRET TRIGGERS & INITIALIZATION
      * =========================================================================
      */
     function initEventListeners() {
@@ -2176,11 +2338,31 @@
         copyToClipboard(portfolioData.profile.email, "toastEmailCopied");
       });
 
-      document.getElementById("open-editor-btn").addEventListener("click", () => openEditor("profile"));
+      // Admin Floating Toolbar & Section Quick-Add Buttons (Only visible when unlocked)
+      document.getElementById("admin-open-editor-btn").addEventListener("click", () => openEditor("profile"));
+      document.getElementById("admin-lock-btn").addEventListener("click", lockAdminMode);
       document.getElementById("quick-add-achievement-btn").addEventListener("click", () => openEditor("achievements"));
-      document.getElementById("footer-open-editor").addEventListener("click", () => openEditor("deploy"));
+      document.getElementById("quick-add-skill-btn").addEventListener("click", () => openEditor("skills"));
+      document.getElementById("quick-add-project-btn").addEventListener("click", () => openEditor("projects"));
+
       document.getElementById("close-editor-btn").addEventListener("click", closeEditor);
       document.getElementById("editor-backdrop").addEventListener("click", closeEditor);
+
+      // PIN Authentication Modal Handlers
+      document.getElementById("pin-cancel-btn").addEventListener("click", closePinModal);
+      document.getElementById("pin-modal-backdrop").addEventListener("click", closePinModal);
+      document.getElementById("pin-auth-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const entered = document.getElementById("pin-input").value.trim();
+        const errorMsg = document.getElementById("pin-error-msg");
+        if (entered === ADMIN_PIN) {
+          unlockAdminMode();
+        } else {
+          errorMsg.textContent = t("pinWrongError");
+          errorMsg.classList.remove("hidden");
+          document.getElementById("pin-input").select();
+        }
+      });
 
       document.querySelectorAll(".editor-tab").forEach(tabBtn => {
         tabBtn.addEventListener("click", () => {
@@ -2193,14 +2375,48 @@
         });
       });
 
+      // Secret Trigger 1: Keyboard shortcut Ctrl + Shift + E
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeEditor();
+        if (e.key === "Escape") {
+          closePinModal();
+          closeEditor();
+        }
+        if (e.ctrlKey && e.shiftKey && (e.code === "KeyE" || e.key.toLowerCase() === "e")) {
+          e.preventDefault();
+          openPinModal();
+        }
+      });
+
+      // Secret Trigger 2: 5 rapid clicks/taps on footer copyright text (for mobile access)
+      let footerTapCount = 0;
+      let footerTapTimer = null;
+      document.getElementById("footer-copyright-trigger").addEventListener("click", () => {
+        footerTapCount += 1;
+        clearTimeout(footerTapTimer);
+        if (footerTapCount >= 5) {
+          footerTapCount = 0;
+          openPinModal();
+        } else {
+          footerTapTimer = setTimeout(() => {
+            footerTapCount = 0;
+          }, 2500);
+        }
       });
     }
 
     document.addEventListener("DOMContentLoaded", () => {
       initEventListeners();
       renderAll();
+
+      // Secret Trigger 3: URL query parameter ?admin=1
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("admin") === "1") {
+          openPinModal();
+        }
+      } catch (err) {
+        console.warn("URLSearchParams check skipped:", err);
+      }
     });
   </script>
 </body>
